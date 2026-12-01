@@ -14,7 +14,7 @@ export function Header() {
           <Logo />
         </Link>
         <nav aria-label="Navigation principale" className="hidden gap-6 text-sm text-muted md:flex">
-          <Link href="/#comment" className="hover:text-fg">Comment ça marche</Link>
+          <Link href="/#installation" className="hover:text-fg">Installation</Link>
           <Link href="/#livraison" className="hover:text-fg">Livraison</Link>
           <Link href="/#faq" className="hover:text-fg">Questions</Link>
         </nav>

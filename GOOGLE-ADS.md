@@ -33,23 +33,26 @@
 | Enchères | **CPC manuel**, 0,40 € maximum au départ |
 | Calendrier | Tous les jours (ajuster après 1 semaine de données) |
 
-## Mots-clés (groupe « Rouleau anti-poils »)
+## Mots-clés (groupe « Housse siège chien »)
 
 Tapez-les exactement comme ici, avec les guillemets et les crochets.
 `"..."` = expression exacte, `[...]` = mot-clé exact.
 
 ```
-[rouleau anti poils]
-[rouleau anti poils réutilisable]
-"rouleau anti poils animaux"
-"rouleau poils chat"
-"rouleau poils chien"
-"enlever poils chien canapé"
-"enlever poils chat canapé"
-"enlever poils animaux voiture"
-"brosse anti poils canapé"
-"anti poils animaux canapé"
+[housse siège voiture chien]
+[housse voiture chien]
+[protection siège voiture chien]
+[hamac voiture chien]
+"housse banquette arrière chien"
+"housse siège arrière chien"
+"protège siège voiture chien"
+"housse voiture chien imperméable"
+"hamac chien voiture"
+"housse coffre chien"
 ```
+
+Vérifiez ces mots-clés dans le **Planificateur de mots-clés** (Google Ads > Outils) avant de lancer :
+gardez ceux qui ont au moins quelques centaines de recherches par mois et un prix par clic sous 1 €.
 
 ## Mots-clés négatifs (à exclure)
 
@@ -57,60 +60,59 @@ Ils évitent de payer pour des gens qui cherchent autre chose.
 
 ```
 gratuit
-tondeuse
-aspirateur
-épilation
-épilateur
-laser
-cire
-rasoir
-visage
-jambes
-dyson
+occasion
+leboncoin
+bébé
+enfant
+moto
+cuir sur mesure
+tesla
 amazon
+decathlon
+zooplus
 lidl
 action
-ikea
 diy
-fait maison
+patron
+couture
 ```
 
 ## Annonce (annonce responsive sur le Réseau de Recherche)
 
 **Titres** (30 caractères max) :
 ```
-Rouleau Anti-Poils Lisso
-Fini les Poils sur le Canapé
-Poils de Chien et de Chat
-Sans Recharge, Sans Pile
-Réutilisable à l'Infini
+Housse Siège Arrière Chien
+Banquette Protégée des Poils
+Imperméable, Boue et Griffes
+Hamac pour Chien en Voiture
+Installée en 2 Minutes
 Livraison Offerte en France
 Retour Possible 14 Jours
-Dès 24,90 € · Lot de 2 -20 %
-Canapé, Lit, Voiture, Tapis
+Taille Standard ou XL (SUV)
+Housse Chien à 49,90 €
 ```
 
 **Descriptions** (90 caractères max) :
 ```
-Il attrape les poils sur canapé, lit et sièges, puis les range dans son réservoir.
-Pas de feuilles adhésives à racheter. Vous videz le réservoir et c'est reparti.
+Elle s'accroche aux appuie-têtes et protège banquette, dossiers avant et portières.
+Imperméable et antidérapante : poils, boue et pattes mouillées restent sur la housse.
 Livraison offerte en 7 à 15 jours ouvrés. 14 jours pour changer d'avis.
-Sans pile ni batterie : rien à recharger, rien qui tombe en panne.
+Ceintures accessibles grâce aux fentes prévues. Sans outil, s'enlève en un instant.
 ```
 
 **URL finale** : `https://votre-domaine.fr/`
 
 ## Les chiffres à surveiller
 
-Point de repère : vous gagnez environ 15 € par rouleau vendu, et environ 24 € par lot de 2.
+Point de repère : à 49,90 €, il vous reste environ 25 à 28 € par housse vendue (à recalculer avec le prix exact du fournisseur).
 
 | Après… | Si… | Alors… |
 |---|---|---|
 | 3 jours | aucune impression | élargir les mots-clés ou monter l'enchère à 0,60 € |
 | 50 clics | taux de clic sous 2 % | réécrire les titres |
 | 100 clics | 0 vente | le problème vient de la page ou du prix, pas de la pub : on la retravaille |
-| chaque vente | coût par vente au-dessus de 15 € | baisser les enchères, couper les mots-clés qui ne vendent pas |
-| chaque vente | coût par vente sous 10 € | augmenter le budget petit à petit (+20 % tous les 3 jours) |
+| chaque vente | coût par vente au-dessus de 25 € | baisser les enchères, couper les mots-clés qui ne vendent pas |
+| chaque vente | coût par vente sous 15 € | augmenter le budget petit à petit (+20 % tous les 3 jours) |
 
 Chaque semaine, ouvrez **Mots-clés > Termes de recherche** et ajoutez en négatif
 tout ce qui n'a rien à voir avec le produit.

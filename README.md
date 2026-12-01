@@ -1,6 +1,6 @@
 # lisso : la boutique
 
-Site e-commerce Next.js 16 + Tailwind CSS + paiement Stripe Checkout.
+Site e-commerce Next.js 16 + Tailwind CSS + paiement Stripe Checkout. Produit : housse de siège arrière pour chien (voir PRODUIT.md).
 
 ## 1. Installer (une seule fois)
 
@@ -56,7 +56,7 @@ Ne partagez jamais cette clé et ne la mettez jamais dans le code.
 
 | Je veux changer… | Fichier |
 |---|---|
-| Prix, offres, délais de livraison | `lib/site.ts` |
+| Prix, offres, tailles, délais de livraison | `lib/site.ts` |
 | Mes infos légales (nom, SIRET, e-mail…) | `lib/site.ts` (objet `legal`) |
 | Les textes de la page d'accueil | `app/page.tsx` |
 | Les couleurs de la charte | `app/globals.css` |

@@ -1,71 +1,70 @@
 import { BuyBox } from "@/components/BuyBox";
-import { RollerIllustration } from "@/components/RollerIllustration";
+import { SeatCoverIllustration } from "@/components/SeatCoverIllustration";
 import { StickyBuy } from "@/components/StickyBuy";
 import { ProductJsonLd } from "@/components/ProductJsonLd";
-import { site } from "@/lib/site";
+import { product, site } from "@/lib/site";
 
 const steps = [
-  { title: "Frottez", text: "Faites des allers-retours courts et appuyés sur le tissu. Les poils s’accrochent au rouleau et passent dans le réservoir." },
-  { title: "Ouvrez", text: "Appuyez sur le bouton du réservoir. Les poils sont regroupés en un seul paquet." },
-  { title: "Videz", text: "Jetez le paquet à la poubelle et refermez. Le rouleau est prêt pour la prochaine fois." },
+  { title: "Accrochez", text: "Passez les deux sangles du haut autour des appuie-têtes arrière, puis les deux du bas autour des appuie-têtes avant." },
+  { title: "Calez", text: "Glissez les ancrages entre le dossier et l’assise de la banquette pour que la housse ne bouge pas." },
+  { title: "Bouclez", text: "Faites passer les ceintures par les fentes prévues. Votre chien peut monter." },
 ];
 
-const surfaces = ["Canapé en tissu", "Couette et plaid", "Tapis", "Sièges de voiture", "Panier du chien", "Fauteuil"];
+const protects = ["Banquette arrière", "Dos des sièges avant", "Bas des portières", "Ceintures et boucles", "Plancher arrière"];
 
 const reasons = [
-  { title: "Réutilisable à l’infini", text: "Un rouleau adhésif classique finit à la poubelle feuille après feuille. Lisso se vide et se réutilise." },
-  { title: "Pas de batterie", text: "Aucune pièce électrique : rien à recharger, rien qui tombe en panne." },
-  { title: "Léger et compact", text: "Il se range dans un tiroir ou dans la boîte à gants." },
-  { title: "Facile à rincer", text: "Le réservoir se rince à l’eau claire. Laissez sécher avant de le réutiliser." },
+  { title: "Imperméable", text: "Pattes mouillées, boue, bave : rien ne traverse jusqu’à la banquette. Un coup d’éponge et c’est propre." },
+  { title: "En hamac", text: "Accrochée aux quatre appuie-têtes, elle forme un creux qui empêche votre chien de glisser au pied des sièges avant pendant les freinages." },
+  { title: "Antidérapante", text: "La face arrière accroche le tissu ou le cuir de la banquette, la housse reste en place même avec un chien qui bouge." },
+  { title: "Ceintures accessibles", text: "Des fentes laissent passer les boucles : vos passagers peuvent s’asseoir sans tout démonter." },
 ];
 
 const comparison: [string, string, string][] = [
-  ["Recharges à acheter", "Aucune", "Oui, en continu"],
-  ["Déchets", "Juste les poils", "Feuilles collantes"],
-  ["Pile ou batterie", "Non", "Non"],
-  ["Grandes surfaces (canapé, lit)", "Adapté", "Laborieux"],
+  ["Protège le dos des sièges avant", "Oui, en hamac", "Non"],
+  ["Imperméable", "Oui", "Rarement"],
+  ["Reste en place", "Sangles + ancrages", "Glisse"],
+  ["Ceintures accessibles", "Oui", "Il faut la retirer"],
 ];
 
 const faq = [
-  { q: "Ça marche sur les poils courts et fins ?", a: "Oui, c’est même là qu’il est le plus utile, car ces poils s’incrustent dans le tissu. Faites des passages courts et appuyés dans les deux sens." },
-  { q: "Sur quels tissus éviter de l’utiliser ?", a: "Évitez la soie, le cachemire et les tissus très fragiles ou à fils tirés. En cas de doute, testez d’abord sur une zone cachée." },
-  { q: "Ça marche sur le parquet ou le carrelage ?", a: "Non. Il est conçu pour les textiles : canapé, lit, tapis, sièges. Pour les sols durs, un aspirateur reste plus adapté." },
+  { q: "Est-ce qu’elle va dans ma voiture ?", a: `La taille Standard (${product.sizes[0].dims}) convient à la plupart des citadines, berlines et compactes. La taille XL (${product.sizes[1].dims}) est faite pour les SUV, breaks et monospaces. Votre voiture doit avoir des appuie-têtes à l’arrière et à l’avant.` },
+  { q: "Ça s’installe en combien de temps ?", a: "Une à deux minutes, sans outil. Elle s’enlève aussi vite quand vous avez besoin de la banquette pour des passagers." },
+  { q: "Comment la nettoyer ?", a: "Secouez-la pour faire tomber les poils, puis passez une éponge humide. Laissez sécher à l’air libre avant de la remettre." },
+  { q: "Elle convient aux sièges en cuir ?", a: "Oui. La face antidérapante protège le cuir des griffes et des frottements." },
   { q: "Quand vais-je recevoir ma commande ?", a: `Comptez ${site.delivery.minDays} à ${site.delivery.maxDays} jours ouvrés. Vous recevez un numéro de suivi par e-mail dès l’expédition.` },
-  { q: "Comment me faire rembourser ?", a: "Vous avez 14 jours après réception pour exercer votre droit de rétractation. Écrivez-nous à l’adresse en bas de page. Le remboursement est fait dans les 14 jours suivant la réception du retour, avec le même moyen de paiement." },
-  { q: "Le paiement est-il sécurisé ?", a: "Oui. Le paiement se fait sur la page sécurisée de Stripe. Nous ne voyons ni ne stockons vos coordonnées bancaires." },
+  { q: "Et si elle ne me convient pas ?", a: "Vous avez 14 jours après réception pour vous rétracter. Écrivez-nous à l’adresse en bas de page. Le remboursement est fait dans les 14 jours suivant la réception du retour." },
 ];
 
 export default function Home() {
   return (
     <>
       <ProductJsonLd />
-      {/* Hero + achat */}
+
       <section className="wrap grid items-center gap-8 pb-14 pt-2 md:grid-cols-[1.05fr_1fr] md:gap-12 md:pb-20 md:pt-6">
         <div className="relative grid aspect-square max-w-full place-items-center overflow-hidden rounded-[28px] bg-velours">
           <span className="absolute left-4 top-4 rounded-full bg-jaune px-3 py-1.5 text-xs font-bold tracking-wide text-jaune-ink">
-            Sans recharge · Sans pile
+            Imperméable · En hamac
           </span>
-          <RollerIllustration />
+          <SeatCoverIllustration />
         </div>
         <div className="flex min-w-0 flex-col gap-5">
           <p className="eyebrow">{site.tagline}</p>
           <h1 className="text-[clamp(2.1rem,5.5vw,3.6rem)] font-extrabold leading-[1.05] tracking-tight">
-            Le canapé <span className="surligne">sans poils</span>, en quelques allers-retours.
+            Votre chien à l’arrière, la banquette <span className="surligne">intacte</span>.
           </h1>
           <p className="max-w-[52ch] text-lg text-muted">
-            Lisso attrape les poils de chien et de chat sur les tissus, puis les range dans son réservoir.
-            Pas de feuilles adhésives à racheter, pas de pile : vous videz, et c’est reparti.
+            Poils, boue, griffes, pattes mouillées : la housse Lisso prend tout à la place de votre banquette.
+            Elle s’accroche aux appuie-têtes en deux minutes et s’enlève aussi vite.
           </p>
           <BuyBox />
         </div>
       </section>
 
-      {/* Comment ça marche */}
-      <section id="comment" className="scroll-mt-4 border-y border-line bg-surface">
+      <section id="installation" className="scroll-mt-4 border-y border-line bg-surface">
         <div className="wrap flex flex-col gap-8 py-16">
           <div className="flex flex-col gap-3">
-            <p className="eyebrow">Comment ça marche</p>
-            <h2 className="text-[clamp(1.6rem,3.5vw,2.3rem)] font-bold leading-tight">Trois gestes, aucun consommable.</h2>
+            <p className="eyebrow">Installation</p>
+            <h2 className="text-[clamp(1.6rem,3.5vw,2.3rem)] font-bold leading-tight">Deux minutes, sans outil.</h2>
           </div>
           <ol className="grid gap-7 md:grid-cols-3">
             {steps.map((s, i) => (
@@ -76,19 +75,21 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <ul aria-label="Surfaces compatibles" className="flex flex-wrap gap-2.5">
-            {surfaces.map((s) => (
-              <li key={s} className="rounded-full border-[1.5px] border-line bg-bg px-4 py-2.5 font-medium">{s}</li>
-            ))}
-          </ul>
+          <div className="flex flex-col gap-3">
+            <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">Ce qu’elle protège</p>
+            <ul className="flex flex-wrap gap-2.5">
+              {protects.map((s) => (
+                <li key={s} className="rounded-full border-[1.5px] border-line bg-bg px-4 py-2.5 font-medium">{s}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* Pourquoi */}
       <section className="wrap flex flex-col gap-8 py-16">
         <div className="flex flex-col gap-3">
-          <p className="eyebrow">Pourquoi celui-là</p>
-          <h2 className="text-[clamp(1.6rem,3.5vw,2.3rem)] font-bold leading-tight">Moins de déchets que les rouleaux adhésifs.</h2>
+          <p className="eyebrow">Pourquoi un hamac</p>
+          <h2 className="text-[clamp(1.6rem,3.5vw,2.3rem)] font-bold leading-tight">Un plaid sur la banquette, ça ne suffit pas.</h2>
         </div>
         <div className="grid gap-x-10 gap-y-7 md:grid-cols-2">
           {reasons.map((r) => (
@@ -103,8 +104,8 @@ export default function Home() {
             <thead>
               <tr className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
                 <th className="border-b border-line px-3.5 py-3 text-left font-medium"><span className="sr-only">Critère</span></th>
-                <th className="border-b border-line px-3.5 py-3 text-left font-medium">Lisso</th>
-                <th className="border-b border-line px-3.5 py-3 text-left font-medium">Rouleau adhésif</th>
+                <th className="border-b border-line px-3.5 py-3 text-left font-medium">Housse Lisso</th>
+                <th className="border-b border-line px-3.5 py-3 text-left font-medium">Plaid ou serviette</th>
               </tr>
             </thead>
             <tbody>
@@ -118,9 +119,9 @@ export default function Home() {
             </tbody>
           </table>
         </div>
+        <p className="font-mono text-xs text-muted">Matière : {product.material}.</p>
       </section>
 
-      {/* Livraison */}
       <section id="livraison" className="scroll-mt-4 border-y border-line bg-surface">
         <div className="wrap flex flex-col gap-8 py-16">
           <div className="flex flex-col gap-3">
@@ -142,7 +143,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
       <section id="faq" className="wrap scroll-mt-4 py-16">
         <p className="eyebrow">Questions fréquentes</p>
         <h2 className="mt-3 text-[clamp(1.6rem,3.5vw,2.3rem)] font-bold leading-tight">Avant de commander</h2>

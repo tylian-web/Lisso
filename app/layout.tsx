@@ -8,10 +8,10 @@ import { GoogleTagInit } from "@/components/GoogleTagInit";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "lisso · Rouleau anti-poils réutilisable", template: "%s · lisso" },
+  title: { default: "lisso · Housse de siège arrière pour chien", template: "%s · lisso" },
   description:
-    "Le rouleau qui enlève les poils de chien et de chat sur le canapé, le lit et la voiture. Sans recharge, sans pile. Livraison offerte.",
-  openGraph: { title: "lisso · Le canapé sans poils", locale: "fr_FR", type: "website" },
+    "Housse imperméable en hamac pour protéger la banquette arrière des poils, de la boue et des griffes de votre chien. Livraison offerte.",
+  openGraph: { title: "lisso · La banquette arrière sans poils", locale: "fr_FR", type: "website" },
 };
 
 export const viewport: Viewport = {

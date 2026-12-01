@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { getOffer, site } from "@/lib/site";
+import { getOffer, getSize, product, site } from "@/lib/site";
 
 // Crée une session de paiement Stripe Checkout et renvoie son URL.
 // Stripe demande l'adresse de livraison, l'e-mail et le téléphone au client :
@@ -16,8 +16,9 @@ export async function POST(req: Request) {
 
   const body = await req.json().catch(() => ({}));
   const offer = getOffer(String(body?.offer ?? ""));
-  if (!offer) {
-    return NextResponse.json({ error: "Offre inconnue." }, { status: 400 });
+  const size = getSize(String(body?.size ?? ""));
+  if (!offer || !size) {
+    return NextResponse.json({ error: "Offre ou taille inconnue." }, { status: 400 });
   }
 
   const stripe = new Stripe(key);
@@ -34,8 +35,8 @@ export async function POST(req: Request) {
             currency: "eur",
             unit_amount: offer.priceCents, // prix fixé côté serveur, jamais par le navigateur
             product_data: {
-              name: `Lisso · ${offer.name}`,
-              description: `Rouleau anti-poils réutilisable × ${offer.quantity}`,
+              name: `Lisso · ${offer.name} · taille ${size.label}`,
+              description: `${product.name}, taille ${size.label} (${size.dims}, ${size.fits})`,
             },
           },
         },
@@ -58,7 +59,7 @@ export async function POST(req: Request) {
       custom_text: {
         submit: { message: `En validant, vous acceptez nos conditions générales de vente (${origin}/cgv).` },
       },
-      metadata: { offer: offer.id, quantity: String(offer.quantity) },
+      metadata: { offer: offer.id, size: size.id },
       success_url: `${origin}/merci?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/#commander`,
     });

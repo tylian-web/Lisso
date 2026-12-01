@@ -6,8 +6,8 @@ export function ProductJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: "Lisso, rouleau anti-poils réutilisable",
-    description: "Rouleau sans recharge ni pile qui enlève les poils de chien et de chat sur le canapé, le lit, les tapis et les sièges de voiture.",
+    name: "Lisso, housse de siège arrière pour chien",
+    description: "Housse imperméable en hamac qui protège la banquette arrière, les dossiers avant et les portières des poils, de la boue et des griffes.",
     brand: { "@type": "Brand", name: "lisso" },
     image: [`${site.url}/images/produit.jpg`],
     offers: offers.map((o) => ({
