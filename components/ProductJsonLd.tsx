@@ -1,0 +1,41 @@
+import { offers, site } from "@/lib/site";
+
+// Données structurées « Produit » : aident Google (Shopping, Merchant Center) à lire le prix,
+// la livraison et la politique de retour directement sur la page.
+export function ProductJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "Lisso, rouleau anti-poils réutilisable",
+    description: "Rouleau sans recharge ni pile qui enlève les poils de chien et de chat sur le canapé, le lit, les tapis et les sièges de voiture.",
+    brand: { "@type": "Brand", name: "lisso" },
+    image: [`${site.url}/images/produit.jpg`],
+    offers: offers.map((o) => ({
+      "@type": "Offer",
+      name: o.name,
+      price: (o.priceCents / 100).toFixed(2),
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+      url: `${site.url}/#commander`,
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "EUR" },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "FR" },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: site.delivery.minDays, maxValue: site.delivery.maxDays, unitCode: "DAY" },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "FR",
+        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 14,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+      },
+    })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}

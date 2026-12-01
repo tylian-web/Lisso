@@ -1,0 +1,64 @@
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/dm-sans/opsz.css";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Charte Lisso — valeurs RGB pour permettre l'opacité Tailwind (bg-vert/20). */
+:root {
+  --bg: 243 246 244;        /* Brume   #F3F6F4 */
+  --surface: 255 255 255;   /* Blanc */
+  --fg: 22 33 29;           /* Encre   #16211D */
+  --muted: 90 107 100;      /* Gris    #5A6B64 */
+  --line: 217 226 221;      /* Trait   #D9E2DD */
+  --vert: 14 124 107;       /* Vert Lisso #0E7C6B */
+  --vert-ink: 255 255 255;
+  --jaune: 255 194 61;      /* Jaune Net  #FFC23D */
+  --jaune-ink: 42 33 0;
+  --velours: 227 239 234;   /* Velours #E3EFEA */
+  --pelage: 201 138 75;     /* Pelage  #C98A4B */
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 15 22 20;
+    --surface: 22 32 29;
+    --fg: 231 239 235;
+    --muted: 157 176 168;
+    --line: 38 51 47;
+    --vert: 53 185 163;
+    --vert-ink: 6 32 27;
+    --velours: 27 43 38;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { @apply bg-bg text-fg font-sans antialiased; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  :focus-visible { outline: 3px solid rgb(var(--jaune)); outline-offset: 2px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6; }
+  .eyebrow { @apply font-mono text-xs font-medium uppercase tracking-[0.12em] text-vert; }
+  .surligne { background: linear-gradient(transparent 58%, rgb(var(--jaune)) 58%); padding: 0 .06em; }
+  .btn-primary {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-vert px-5 py-4 text-lg font-bold text-vert-ink
+           transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70;
+  }
+  .prose-legal { @apply flex max-w-[70ch] flex-col gap-4 text-muted; }
+  .prose-legal h2 { @apply mt-6 text-xl font-bold text-fg; }
+  .prose-legal strong { @apply text-fg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hair-drift { animation: drift 3.6s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-6px); } }
+}
