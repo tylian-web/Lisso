@@ -1,2 +1,12 @@
-Mettez ici vos photos produit (ex. produit.jpg, avant-apres.jpg).
-Ensuite, demandez à remplacer l'illustration par vos photos.
+Déposez ici les photos du produit avec EXACTEMENT ces noms :
+
+  1-installee.jpg    la housse installée, vue depuis la portière ouverte
+  2-chien.jpg        un chien couché dessus
+  3-impermeable.jpg  de l'eau qui perle sur le tissu
+  4-ceinture.jpg     une fente de ceinture
+  5-sangles.jpg      une sangle autour d'un appuie-tête
+  6-pliee.jpg        la housse pliée
+
+Format carré conseillé (1200 x 1200 px), en JPG.
+Il n'est pas nécessaire de les avoir toutes : le site affiche celles qui sont présentes.
+Tant qu'il n'y en a aucune, l'illustration s'affiche.

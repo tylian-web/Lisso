@@ -1,4 +1,4 @@
-import { offers, site } from "@/lib/site";
+import { offers, productImages, site } from "@/lib/site";
 
 // Données structurées « Produit » : aident Google (Shopping, Merchant Center) à lire le prix,
 // la livraison et la politique de retour directement sur la page.
@@ -9,7 +9,7 @@ export function ProductJsonLd() {
     name: "Lisso, housse de siège arrière pour chien",
     description: "Housse imperméable en hamac qui protège la banquette arrière, les dossiers avant et les portières des poils, de la boue et des griffes.",
     brand: { "@type": "Brand", name: "lisso" },
-    image: [`${site.url}/images/produit.jpg`],
+    image: productImages.map((i) => `${site.url}${i.src}`),
     offers: offers.map((o) => ({
       "@type": "Offer",
       name: o.name,

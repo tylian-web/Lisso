@@ -22,6 +22,18 @@ export const product = {
   ],
 } as const;
 
+// Photos du produit, dans l'ordre d'affichage. Déposez les fichiers dans public/images/
+// avec exactement ces noms (JPG, format carré idéalement, 1200 × 1200 px).
+// Une photo absente est simplement ignorée.
+export const productImages = [
+  { src: "/images/1-installee.jpg", alt: "La housse installée sur la banquette arrière, vue depuis la portière" },
+  { src: "/images/2-chien.jpg", alt: "Un chien couché sur la housse dans la voiture" },
+  { src: "/images/3-impermeable.jpg", alt: "De l'eau qui perle sur le tissu imperméable" },
+  { src: "/images/4-ceinture.jpg", alt: "La fente qui laisse passer la boucle de ceinture" },
+  { src: "/images/5-sangles.jpg", alt: "La sangle accrochée à l'appuie-tête" },
+  { src: "/images/6-pliee.jpg", alt: "La housse pliée, prête à ranger" },
+];
+
 export type SizeId = (typeof product.sizes)[number]["id"];
 export const getSize = (id: string) => product.sizes.find((s) => s.id === id);
 

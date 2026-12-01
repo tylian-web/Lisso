@@ -1,5 +1,5 @@
 import { BuyBox } from "@/components/BuyBox";
-import { SeatCoverIllustration } from "@/components/SeatCoverIllustration";
+import { ProductGallery } from "@/components/ProductGallery";
 import { StickyBuy } from "@/components/StickyBuy";
 import { ProductJsonLd } from "@/components/ProductJsonLd";
 import { product, site } from "@/lib/site";
@@ -41,12 +41,7 @@ export default function Home() {
       <ProductJsonLd />
 
       <section className="wrap grid items-center gap-8 pb-14 pt-2 md:grid-cols-[1.05fr_1fr] md:gap-12 md:pb-20 md:pt-6">
-        <div className="relative grid aspect-square max-w-full place-items-center overflow-hidden rounded-[28px] bg-velours">
-          <span className="absolute left-4 top-4 rounded-full bg-jaune px-3 py-1.5 text-xs font-bold tracking-wide text-jaune-ink">
-            Imperméable · En hamac
-          </span>
-          <SeatCoverIllustration />
-        </div>
+        <ProductGallery />
         <div className="flex min-w-0 flex-col gap-5">
           <p className="eyebrow">{site.tagline}</p>
           <h1 className="text-[clamp(2.1rem,5.5vw,3.6rem)] font-extrabold leading-[1.05] tracking-tight">
